@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mar &amp; Tierra — La Esquina del Buen Sabor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --carbon: #201C18;
+    --kraft: #EDE3D3;
+    --kraft-claro: #F5EFE3;
+    --ambar: #D98E2B;
+    --vino: #7A2E2E;
+    --oliva: #6B7A4F;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--kraft); color:var(--carbon); font-family:'Inter',sans-serif; line-height:1.6; }
+  h1,h2,h3 { font-family:'Bebas Neue',sans-serif; letter-spacing:0.02em; line-height:1; font-weight:400; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1100px; margin:0 auto; padding:0 32px; }
+  .eyebrow { font-family:'IBM Plex Mono',monospace; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--vino); }
+
+  nav { position:sticky; top:0; z-index:50; background:var(--carbon); border-bottom:3px solid var(--ambar); }
+  nav .wrap { display:flex; justify-content:space-between; align-items:center; padding:16px 32px; }
+  .logo { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; color:var(--kraft-claro); letter-spacing:0.03em; }
+  .nav-links { display:flex; gap:26px; font-size:0.9rem; font-weight:500; color:var(--kraft-claro); }
+  .nav-links a:hover { color:var(--ambar); }
+  .nav-cta { background:var(--ambar); color:var(--carbon); padding:9px 20px; font-weight:600; font-size:0.85rem; }
+  @media (max-width:720px){ .nav-links{display:none;} }
+
+  .hero { background:var(--carbon); color:var(--kraft-claro); padding:90px 0 80px; position:relative; overflow:hidden; }
+  .hero .eyebrow { color:var(--ambar); display:block; margin-bottom:16px; }
+  .hero h1 { font-size:clamp(3rem,7vw,5.5rem); max-width:760px; margin-bottom:20px; }
+  .hero p.lede { max-width:500px; font-size:1.08rem; color:rgba(237,227,211,0.8); margin-bottom:32px; font-family:'Inter',sans-serif; }
+  .hero-meta { display:flex; gap:26px; flex-wrap:wrap; margin-bottom:32px; }
+  .hero-meta .item { font-family:'IBM Plex Mono',monospace; font-size:0.8rem; }
+  .hero-meta .item strong { display:block; font-size:1.25rem; color:var(--ambar); margin-bottom:2px; font-family:'Bebas Neue',sans-serif; letter-spacing:0.03em; }
+  .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn-primary { background:var(--vino); color:var(--kraft-claro); padding:14px 28px; font-weight:600; }
+  .btn-secondary { border:2px solid var(--ambar); color:var(--ambar); padding:12px 26px; font-weight:600; }
+
+  .cap-divider { background:var(--vino); padding:14px 0; overflow:hidden; }
+  .cap-track { display:flex; gap:34px; width:max-content; animation:cap-scroll 20s linear infinite; align-items:center; }
+  .cap-track span { width:16px; height:16px; border-radius:50%; background:var(--ambar); display:inline-block; border:2px solid var(--kraft-claro); }
+  @keyframes cap-scroll { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+  @media (prefers-reduced-motion: reduce){ .cap-track{ animation:none; } }
+
+  .about { padding:90px 0; }
+  .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
+  .about h2 { font-size:2.6rem; margin:10px 0 18px; color:var(--vino); }
+  .about p { color:#4a453c; margin-bottom:14px; max-width:460px; font-size:1rem; }
+  .about-facts { border-top:2px solid var(--carbon); margin-top:10px; }
+  .fact { display:flex; align-items:center; gap:16px; padding:18px 0; border-bottom:1px solid rgba(32,28,24,0.15); }
+  .fact-icon { flex-shrink:0; width:38px; height:38px; border-radius:50%; background:var(--vino); color:var(--ambar); display:flex; align-items:center; justify-content:center; }
+  .fact-icon svg { width:19px; height:19px; }
+  .fact-text { display:flex; justify-content:space-between; align-items:baseline; flex:1; gap:12px; flex-wrap:wrap; }
+  .fact-label { font-weight:600; font-size:0.95rem; }
+  .fact-value { color:var(--vino); font-family:'IBM Plex Mono',monospace; font-size:0.86rem; text-align:right; }
+  @media (max-width:800px){ .about-grid{ grid-template-columns:1fr; } }
+
+  .menu-section { background:var(--oliva); color:var(--kraft-claro); padding:90px 0; }
+  .menu-section .eyebrow { color:var(--kraft-claro); opacity:0.8; }
+  .menu-section h2 { font-size:2.6rem; margin:10px 0 44px; max-width:600px; }
+  .menu-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:rgba(237,227,211,0.2); }
+  .dish { background:var(--oliva); padding:30px; }
+  .dish-name { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:0.02em; margin-bottom:6px; }
+  .dish-desc { color:rgba(237,227,211,0.75); font-size:0.92rem; }
+  @media (max-width:700px){ .menu-grid{ grid-template-columns:1fr; } }
+
+  .experience { padding:90px 0; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .experience-visual { aspect-ratio:4/3; background:var(--ambar); border-radius:4px; display:flex; align-items:center; justify-content:center; }
+  .experience-visual svg { width:50%; height:50%; }
+  .experience h2 { font-size:2.4rem; color:var(--vino); margin-bottom:16px; }
+  .experience p { color:#4a453c; margin-bottom:14px; max-width:440px; }
+  @media (max-width:800px){ .experience{ grid-template-columns:1fr; } .experience-visual{ order:-1; } }
+
+  .contact { background:var(--carbon); color:var(--kraft-claro); padding:90px 0; }
+  .contact-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:60px; }
+  .contact h2 { font-size:2.4rem; margin-bottom:20px; }
+  .contact-list { list-style:none; margin-top:26px; }
+  .contact-list li { padding:15px 0; border-top:1px solid rgba(237,227,211,0.2); display:flex; justify-content:space-between; font-size:0.94rem; }
+  .contact-list li:last-child { border-bottom:1px solid rgba(237,227,211,0.2); }
+  .contact-list .label { color:rgba(237,227,211,0.5); font-family:'IBM Plex Mono',monospace; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.08em; }
+  .hours-box { background:rgba(237,227,211,0.06); border:1px solid rgba(237,227,211,0.18); border-radius:4px; padding:28px; }
+  .hours-box h3 { font-family:'IBM Plex Mono',monospace; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--ambar); margin-bottom:18px; font-weight:500; }
+  .hours-row { display:flex; justify-content:space-between; padding:7px 0; font-size:0.9rem; color:rgba(237,227,211,0.85); }
+  @media (max-width:800px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  footer { padding:28px 0; text-align:center; font-size:0.82rem; color:#8a8272; background:var(--kraft); }
+  .demo-badge { position:fixed; bottom:18px; right:18px; background:var(--vino); color:var(--kraft-claro); font-family:'IBM Plex Mono',monospace; font-size:0.72rem; letter-spacing:0.05em; padding:9px 14px; border-radius:3px; z-index:100; box-shadow:0 4px 14px rgba(0,0,0,0.25); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Mar &amp; Tierra</div>
+    <div class="nav-links">
+      <a href="#sobre">Nosotros</a>
+      <a href="#menu">Menú</a>
+      <a href="#contacto">Ubicación</a>
+    </div>
+    <a href="tel:+18097363600" class="nav-cta">Llamar</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Bar &amp; cocina de esquina</span>
+    <h1>La esquina del<br>buen sabor.</h1>
+    <p class="lede">Comida fresca, hecha con cariño por el chef Migui, en un ambiente de barrio donde todos son bienvenidos.</p>
+    <div class="hero-meta">
+      <div class="item"><strong>4.7 ★</strong>85 reseñas</div>
+      <div class="item"><strong>Bar + Cocina</strong>ambiente casual</div>
+      <div class="item"><strong>RD$1–500</strong>por persona</div>
+    </div>
+    <div class="hero-actions">
+      <a href="tel:+18097363600" class="btn-primary">Reservar aquí</a>
+      <a href="#menu" class="btn-secondary">Ver el menú</a>
+    </div>
+  </div>
+</section>
+
+<div class="cap-divider">
+  <div class="cap-track">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+</div>
+
+<section class="about" id="sobre">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">Sobre nosotros</span>
+      <h2>Comida hecha con cariño, no con prisa.</h2>
+      <p>Mar & Tierra nació como un rinconcito de barrio donde el chef Migui prepara cada plato pensando en quien lo va a comer — adaptando recetas, escuchando gustos, y tratando a cada cliente como si fuera de la familia.</p>
+      <p>Es el tipo de lugar donde llegas a comer algo rico y te quedas un rato más, charlando y tomando algo fresco — a pasos del Monumento a los Héroes de la Restauración, ideal para descansar después de un paseo por el centro.</p>
+    </div>
+    <div class="about-facts">
+      <div class="fact">
+        <div class="fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div>
+        <div class="fact-text"><span class="fact-label">Ambiente</span><span class="fact-value">Bar + cocina de barrio</span></div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c-3 3-4 5-4 8a4 4 0 008 0c0-3-1-5-4-8z"/></svg></div>
+        <div class="fact-text"><span class="fact-label">Especialidad</span><span class="fact-value">Cocina fusión casera</span></div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M13.5 20c.3-2.4 2-4.4 4.3-4.9"/></svg></div>
+        <div class="fact-text"><span class="fact-label">Ideal para</span><span class="fact-value">Amigos, tragos y sobremesa</span></div>
+      </div>
+      <div class="fact">
+        <div class="fact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z"/></svg></div>
+        <div class="fact-text"><span class="fact-label">Valoración</span><span class="fact-value">4.7 — 85 reseñas</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <span class="eyebrow">Lo más pedido</span>
+    <h2>Sabores que te hacen volver.</h2>
+    <div class="menu-grid">
+      <div class="dish">
+        <div class="dish-name">Burrito de Berenjena</div>
+        <div class="dish-desc">La firma de la casa — un plato fuera de lo común que sorprende a todo el que lo prueba.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Kipes de la Esquina</div>
+        <div class="dish-desc">Kipes caseros, crujientes por fuera y jugosos por dentro, perfectos para picar.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Tacos Mar & Tierra</div>
+        <div class="dish-desc">Nuestra versión de tacos con toque casero, ideales para compartir.</div>
+      </div>
+      <div class="dish">
+        <div class="dish-name">Cerveza fría + tragos</div>
+        <div class="dish-desc">El bar de la esquina para relajarte con los amigos después de un buen plato.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="experience">
+  <div class="wrap" style="display:contents">
+    <div>
+      <span class="eyebrow">La experiencia</span>
+      <h2>Como en casa de un amigo.</h2>
+      <p>Aquí no hay prisa ni protocolo. Te sientas, pides lo que se te antoje, y el chef Migui se asegura de que salga a tu gusto — hasta te pregunta cómo te gustaría que ajustara el plato.</p>
+      <p>Es el punto de encuentro perfecto para descansar después de caminar por el Monumento, con algo fresco en la mano y buena conversación.</p>
+    </div>
+    <div class="experience-visual">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 45 L30 75 Q30 82 37 82 L63 82 Q70 82 70 75 L70 45" fill="none" stroke="#201C18" stroke-width="2.5"/>
+        <path d="M25 45 H75 L70 20 H30Z" fill="none" stroke="#201C18" stroke-width="2.5"/>
+        <line x1="50" y1="45" x2="50" y2="82" stroke="#201C18" stroke-width="1.5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Visítanos</span>
+      <h2>Te esperamos en la esquina.</h2>
+      <ul class="contact-list">
+        <li><span class="label">Dirección</span><span>C. Vicente Estrella, Santiago</span></li>
+        <li><span class="label">Teléfono</span><span>(809) 736-3600</span></li>
+        <li><span class="label">Instagram</span><span>@marytierra_rd</span></li>
+      </ul>
+    </div>
+    <div class="hours-box">
+      <h3>Horario</h3>
+      <div class="hours-row"><span>Lunes</span><span>Cerrado</span></div>
+      <div class="hours-row"><span>Martes – Viernes</span><span>11:30 am – 11:30 pm</span></div>
+      <div class="hours-row"><span>Sábado</span><span>11:30 am – 12:00 am</span></div>
+      <div class="hours-row"><span>Domingo</span><span>11:00 am – 11:30 pm</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>Mar &amp; Tierra — La Esquina del Buen Sabor · Santiago, RD</footer>
+
+<div class="demo-badge">Diseño demo — no oficial</div>
+
+</body>
+</html>
